@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.thesis.mapper.SelectionMapper">
+
+    <resultMap id="BaseResultMap" type="Selection">
+        <id property="id" column="id"/>
+        <result property="studentId" column="student_id"/>
+        <result property="studentName" column="student_name"/>
+        <result property="studentNo" column="student_no"/>
+        <result property="thesisId" column="thesis_id"/>
+        <result property="thesisTitle" column="thesis_title"/>
+        <result property="selectTime" column="select_time"/>
+        <result property="status" column="status"/>
+    </resultMap>
+
+    <select id="findById" parameterType="Integer" resultMap="BaseResultMap">
+        SELECT s.*,
+               st.name AS student_name,
+               st.student_no AS student_no,
+               t.title AS thesis_title
+        FROM selection s
+        LEFT JOIN student st ON s.student_id = st.id
+        LEFT JOIN thesis t ON s.thesis_id = t.id
+        WHERE s.id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT s.*,
+               st.name AS student_name,
+               st.student_no AS student_no,
+               t.title AS thesis_title
+        FROM selection s
+        LEFT JOIN student st ON s.student_id = st.id
+        LEFT JOIN thesis t ON s.thesis_id = t.id
+        ORDER BY s.select_time DESC
+    </select>
+
+    <select id="findByStudentId" parameterType="Integer" resultMap="BaseResultMap">
+        SELECT s.*,
+               st.name AS student_name,
+               st.student_no AS student_no,
+               t.title AS thesis_title
+        FROM selection s
+        LEFT JOIN student st ON s.student_id = st.id
+        LEFT JOIN thesis t ON s.thesis_id = t.id
+        WHERE s.student_id = #{studentId} AND s.status = 'active'
+        ORDER BY s.select_time DESC
+    </select>
+
+    <select id="findByThesisId" parameterType="Integer" resultMap="BaseResultMap">
+        SELECT s.*,
+               st.name AS student_name,
+               st.student_no AS student_no,
+               t.title AS thesis_title
+        FROM selection s
+        LEFT JOIN student st ON s.student_id = st.id
+        LEFT JOIN thesis t ON s.thesis_id = t.id
+        WHERE s.thesis_id = #{thesisId} AND s.status = 'active'
+        ORDER BY s.select_time DESC
+    </select>
+
+    <select id="findByStatus" parameterType="String" resultMap="BaseResultMap">
+        SELECT s.*,
+               st.name AS student_name,
+               st.student_no AS student_no,
+               t.title AS thesis_title
+        FROM selection s
+        LEFT JOIN student st ON s.student_id = st.id
+        LEFT JOIN thesis t ON s.thesis_id = t.id
+        WHERE s.status = #{status}
+        ORDER BY s.select_time DESC
+    </select>
+
+    <insert id="add" parameterType="Selection" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO selection (student_id, thesis_id, status)
+        VALUES (#{studentId}, #{thesisId}, 'active')
+    </insert>
+
+    <update id="update" parameterType="Selection">
+        UPDATE selection
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="Integer">
+        DELETE FROM selection WHERE id = #{id}
+    </delete>
+
+    <select id="countAll" resultType="Integer">
+        SELECT COUNT(*) FROM selection WHERE status = 'active'
+    </select>
+
+    <select id="countByStatus" parameterType="String" resultType="Integer">
+        SELECT COUNT(*) FROM selection WHERE status = #{status}
+    </select>
+
+    <select id="hasSelected" parameterType="map" resultType="Integer">
+        SELECT COUNT(*) FROM selection
+        WHERE student_id = #{studentId} AND thesis_id = #{thesisId} AND status = 'active'
+    </select>
+
+</mapper>

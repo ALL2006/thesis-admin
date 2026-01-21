@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.thesis.mapper.ThesisMapper">
+
+    <resultMap id="BaseResultMap" type="Thesis">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="teacher" column="teacher"/>
+        <result property="category" column="category"/>
+        <result property="description" column="description"/>
+        <result property="difficulty" column="difficulty"/>
+        <result property="maxStudents" column="max_students"/>
+        <result property="currentStudents" column="current_students"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <select id="findById" parameterType="Integer" resultMap="BaseResultMap">
+        SELECT * FROM thesis WHERE id = #{id}
+    </select>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT * FROM thesis ORDER BY create_time DESC
+    </select>
+
+    <select id="findAvailable" resultMap="BaseResultMap">
+        SELECT * FROM thesis
+        WHERE status = 'open' AND current_students &lt; max_students
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="findByTeacher" parameterType="String" resultMap="BaseResultMap">
+        SELECT * FROM thesis WHERE teacher = #{teacher} ORDER BY create_time DESC
+    </select>
+
+    <select id="search" parameterType="map" resultMap="BaseResultMap">
+        SELECT * FROM thesis
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND title LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+            <if test="category != null and category != ''">
+                AND category = #{category}
+            </if>
+            <if test="difficulty != null and difficulty != ''">
+                AND difficulty = #{difficulty}
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+            <if test="teacher != null and teacher != ''">
+                AND teacher = #{teacher}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <insert id="add" parameterType="Thesis" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO thesis (title, teacher, category, description, difficulty, max_students, status)
+        VALUES (#{title}, #{teacher}, #{category}, #{description}, #{difficulty}, #{maxStudents}, 'open')
+    </insert>
+
+    <update id="update" parameterType="Thesis">
+        UPDATE thesis
+        SET title = #{title},
+            teacher = #{teacher},
+            category = #{category},
+            description = #{description},
+            difficulty = #{difficulty},
+            max_students = #{maxStudents}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateCurrentStudents" parameterType="map">
+        UPDATE thesis
+        SET current_students = current_students + #{delta}
+        WHERE id = #{thesisId}
+    </update>
+
+    <delete id="delete" parameterType="Integer">
+        DELETE FROM thesis WHERE id = #{id}
+    </delete>
+
+    <select id="countAll" resultType="Integer">
+        SELECT COUNT(*) FROM thesis
+    </select>
+
+    <select id="countByCategory" parameterType="String" resultType="Integer">
+        SELECT COUNT(*) FROM thesis WHERE category = #{category}
+    </select>
+
+    <select id="countByDifficulty" parameterType="String" resultType="Integer">
+        SELECT COUNT(*) FROM thesis WHERE difficulty = #{difficulty}
+    </select>
+
+</mapper>

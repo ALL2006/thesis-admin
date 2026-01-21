@@ -1,0 +1,77 @@
+========================================
+毕业设计课题管理系统 - 使用说明
+========================================
+
+一、环境要求
+------------
+1. JDK 8 或更高版本
+   - 下载: https://www.oracle.com/java/technologies/downloads/
+
+2. Maven 3.6 或更高版本
+   - 下载: https://maven.apache.org/download.cgi
+
+3. MySQL 8.0 或更高版本
+   - 下载: https://dev.mysql.com/downloads/installer/
+
+二、安装步骤
+------------
+1. 安装 JDK 并配置环境变量 JAVA_HOME
+2. 安装 Maven 并配置环境变量 MAVEN_HOME
+3. 安装 MySQL，设置 root 密码
+
+三、数据库初始化
+------------------
+1. 启动 MySQL 服务
+2. 打开命令行，登录 MySQL:
+   mysql -u root -p
+
+3. 执行以下 SQL:
+   CREATE DATABASE thesis_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+4. 导入数据:
+   use thesis_db;
+   source D:\你的路径\thesis-admin\src\main\resources\schema.sql;
+
+四、配置数据库连接
+------------------
+编辑文件: thesis-admin/src/main/resources/db.properties
+
+修改数据库密码:
+db.username=root
+db.password=你的MySQL密码
+
+五、启动项目
+------------
+方法1: 双击运行 run-jetty.bat
+
+方法2: 命令行启动
+  cd 项目目录
+  mvn clean compile
+  mvn jetty:run
+
+六、访问系统
+------------
+打开浏览器访问:
+http://localhost:8083/thesis/static/index.html
+
+七、测试账号
+------------
+管理员: admin / 123456
+教师: teacher1 / 123456
+学生: student1 / 123456
+
+八、常见问题
+------------
+1. 端口 8083 被占用:
+   - 查找占用: netstat -ano | findstr :8083
+   - 结束进程: taskkill /F /PID [进程ID]
+
+2. 数据库连接失败:
+   - 检查 MySQL 服务是否启动
+   - 确认 db.properties 密码正确
+
+3. 编译失败:
+   mvn clean
+   mvn compile
+
+========================================
