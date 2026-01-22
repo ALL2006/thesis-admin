@@ -35,6 +35,7 @@ public class MyBatisUtil {
                 "    <setting name=\"logImpl\" value=\"STDOUT_LOGGING\"/>" +
                 "  </settings>" +
                 "  <typeAliases>" +
+                "    <typeAlias type=\"com.thesis.entity.User\" alias=\"User\"/>" +
                 "    <typeAlias type=\"com.thesis.entity.Thesis\" alias=\"Thesis\"/>" +
                 "    <typeAlias type=\"com.thesis.entity.Student\" alias=\"Student\"/>" +
                 "    <typeAlias type=\"com.thesis.entity.Selection\" alias=\"Selection\"/>" +
@@ -51,6 +52,7 @@ public class MyBatisUtil {
                 "    </environment>" +
                 "  </environments>" +
                 "  <mappers>" +
+                "    <mapper resource=\"mapper/UserMapper.xml\"/>" +
                 "    <mapper resource=\"mapper/ThesisMapper.xml\"/>" +
                 "    <mapper resource=\"mapper/StudentMapper.xml\"/>" +
                 "    <mapper resource=\"mapper/SelectionMapper.xml\"/>" +
