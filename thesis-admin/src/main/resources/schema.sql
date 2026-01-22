@@ -8,7 +8,22 @@ CREATE DATABASE IF NOT EXISTS thesis_db DEFAULT CHARACTER SET utf8mb4 COLLATE ut
 USE thesis_db;
 
 -- ================================
--- 1. 课题表 (thesis)
+-- 1. 用户表 (user) - 用于登录认证
+-- ================================
+DROP TABLE IF EXISTS user;
+CREATE TABLE user (
+    id INT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+    username VARCHAR(50) NOT NULL UNIQUE COMMENT '用户名（登录用）',
+    password VARCHAR(100) NOT NULL COMMENT '密码',
+    name VARCHAR(50) NOT NULL COMMENT '真实姓名',
+    role VARCHAR(20) NOT NULL COMMENT '角色：teacher/student',
+    phone VARCHAR(20) COMMENT '联系电话',
+    email VARCHAR(100) COMMENT '邮箱',
+    create_time DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+-- ================================
+-- 2. 课题表 (thesis)
 -- ================================
 DROP TABLE IF EXISTS thesis;
 CREATE TABLE thesis (
@@ -26,7 +41,7 @@ CREATE TABLE thesis (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='课题表';
 
 -- ================================
--- 2. 学生表 (student)
+-- 3. 学生表 (student)
 -- ================================
 DROP TABLE IF EXISTS student;
 CREATE TABLE student (
@@ -40,7 +55,7 @@ CREATE TABLE student (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='学生表';
 
 -- ================================
--- 3. 选课记录表 (selection)
+-- 4. 选课记录表 (selection)
 -- ================================
 DROP TABLE IF EXISTS selection;
 CREATE TABLE selection (
@@ -57,6 +72,19 @@ CREATE TABLE selection (
 -- ================================
 -- 插入测试数据
 -- ================================
+
+-- 插入测试用户数据（用于登录）
+INSERT INTO user (username, password, name, role, phone, email) VALUES
+-- 教师账号
+('teacher1', '123456', '张教授', 'teacher', '13800001001', 'zhang@college.edu'),
+('teacher2', '123456', '李教授', 'teacher', '13800001002', 'li@college.edu'),
+('teacher3', '123456', '王教授', 'teacher', '13800001003', 'wang@college.edu'),
+-- 学生账号
+('student1', '123456', '王小明', 'student', '13800002001', 'wang@student.com'),
+('student2', '123456', '陈小红', 'student', '13800002002', 'chen@student.com'),
+('student3', '123456', '刘小华', 'student', '13800002003', 'liu@student.com'),
+('student4', '123456', '张小强', 'student', '13800002004', 'zhang@student.com'),
+('student5', '123456', '李小美', 'student', '13800002005', 'li@student.com');
 
 -- 插入测试学生数据
 INSERT INTO student (student_no, name, class_name, phone, email) VALUES
@@ -76,6 +104,9 @@ INSERT INTO thesis (title, teacher, category, description, difficulty, max_stude
 ('区块链技术在数字版权保护中的应用', '王教授', '区块链', '研究区块链技术特点，设计并实现一个基于区块链的数字版权保护系统', '困难', 1);
 
 -- 查看数据
+SELECT '=== 用户数据 ===' AS '';
+SELECT id, username, name, role FROM user;
+
 SELECT '=== 学生数据 ===' AS '';
 SELECT id, student_no, name, class_name FROM student;
 

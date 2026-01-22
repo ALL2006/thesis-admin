@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>毕业设计课题管理系统</title>
+    <title>登录 - 毕业设计课题管理系统</title>
     <style>
         * {
             margin: 0;
@@ -12,92 +12,322 @@
         }
 
         body {
-            font-family: 'Microsoft YaHei', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif;
+            background: #f5f7fa;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .container {
+        .login-container {
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            padding: 50px 45px;
+            width: 420px;
+            max-width: 90%;
+        }
+
+        .logo {
             text-align: center;
-            max-width: 600px;
-            width: 90%;
+            margin-bottom: 35px;
         }
 
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 32px;
+        .logo h1 {
+            color: #1a1a2e;
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 8px;
         }
 
-        .subtitle {
-            color: #666;
-            margin-bottom: 40px;
-            font-size: 16px;
+        .logo p {
+            color: #6b7280;
+            font-size: 14px;
         }
 
-        .nav-buttons {
+        .role-tabs {
             display: flex;
-            flex-direction: column;
-            gap: 15px;
+            background: #f3f4f6;
+            border-radius: 10px;
+            padding: 4px;
+            margin-bottom: 25px;
         }
 
-        .btn {
-            padding: 15px 30px;
+        .role-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #6b7280;
+            transition: all 0.2s ease;
+            border: none;
+            background: transparent;
+            font-weight: 500;
+        }
+
+        .role-tab.active {
+            background: white;
+            color: #2563eb;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .role-tab:hover:not(.active) {
+            color: #374151;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
             border: none;
             border-radius: 10px;
             font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            color: white;
-            font-weight: bold;
+            transition: all 0.2s ease;
+            margin-top: 10px;
         }
 
-        .btn-thesis {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        .btn-login:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
         }
 
-        .btn-student {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        .btn-login:active {
+            transform: translateY(0);
         }
 
-        .btn-selection {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        .btn-login:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        .message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+            display: block;
+        }
+
+        .message.success {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+            display: block;
         }
 
         .footer {
-            margin-top: 30px;
-            color: #999;
-            font-size: 14px;
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .demo-hint {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #1e40af;
+        }
+
+        .demo-hint strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .demo-hint code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>毕业设计课题管理系统</h1>
-        <p class="subtitle">Thesis Management System</p>
+    <div class="login-container">
+        <div class="logo">
+            <h1>毕业设计课题管理系统</h1>
+            <p>Thesis Management System</p>
+        </div>
 
-        <div class="nav-buttons">
-            <a href="thesis.html" class="btn btn-thesis">课题管理</a>
-            <a href="student.html" class="btn btn-student">学生管理</a>
-            <a href="selection.html" class="btn btn-selection">选课管理</a>
+        <div class="role-tabs">
+            <button class="role-tab active" data-role="teacher">教师登录</button>
+            <button class="role-tab" data-role="student">学生登录</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password" placeholder="请输入密码" required>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginBtn">登录</button>
+        </form>
+
+        <div class="demo-hint">
+            <strong>测试账号：</strong>
+            <div id="demoAccounts">
+                教师：<code>teacher1</code> / <code>123456</code>
+            </div>
         </div>
 
         <div class="footer">
-            基于 Maven + Servlet + MyBatis + MySQL
+            &copy; 2024 毕业设计课题管理系统
         </div>
     </div>
+
+    <script>
+        let selectedRole = 'teacher';
+
+        // 角色切换
+        document.querySelectorAll('.role-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                selectedRole = this.dataset.role;
+
+                // 更新测试账号提示
+                const demoAccounts = document.getElementById('demoAccounts');
+                if (selectedRole === 'teacher') {
+                    demoAccounts.innerHTML = '教师：<code>teacher1</code> / <code>123456</code>';
+                } else {
+                    demoAccounts.innerHTML = '学生：<code>student1</code> / <code>123456</code>';
+                }
+            });
+        });
+
+        // 表单提交
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const messageDiv = document.getElementById('message');
+
+            if (!username || !password) {
+                showMessage('请输入用户名和密码', 'error');
+                return;
+            }
+
+            // 禁用按钮，显示加载状态
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '登录中 <span class="loading"></span>';
+            messageDiv.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username,
+                        password: password,
+                        role: selectedRole
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    showMessage('登录成功，正在跳转...', 'success');
+                    setTimeout(() => {
+                        // 根据角色跳转到不同的页面
+                        if (selectedRole === 'teacher') {
+                            window.location.href = 'thesis.html';
+                        } else {
+                            window.location.href = 'student.html';
+                        }
+                    }, 500);
+                } else {
+                    showMessage(result.message || '登录失败', 'error');
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = '登录';
+                }
+            } catch (error) {
+                showMessage('网络错误，请稍后重试', 'error');
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '登录';
+            }
+        });
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = 'message ' + type;
+        }
+    </script>
 </body>
 </html>
