@@ -5,7 +5,6 @@ import com.thesis.service.StudentService;
 import com.thesis.util.JsonUtil;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -19,7 +18,6 @@ import java.util.Map;
 /**
  * 学生管理Servlet
  */
-@WebServlet("/api/students/*")
 public class StudentServlet extends HttpServlet {
 
     private StudentService studentService = new StudentService();
