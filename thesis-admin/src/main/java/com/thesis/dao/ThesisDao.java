@@ -4,6 +4,7 @@ import com.thesis.entity.Thesis;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -67,7 +68,9 @@ public class ThesisDao {
 
     public boolean updateCurrentStudents(Integer thesisId, int delta) {
         try (SqlSession session = sqlSessionFactory.openSession(true)) {
-            Map<String, Object> params = Map.of("thesisId", thesisId, "delta", delta);
+            Map<String, Object> params = new HashMap<>();
+            params.put("thesisId", thesisId);
+            params.put("delta", delta);
             int result = session.update("com.thesis.mapper.ThesisMapper.updateCurrentStudents", params);
             return result > 0;
         }

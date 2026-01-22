@@ -4,6 +4,7 @@ import com.thesis.entity.Selection;
 import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -84,7 +85,9 @@ public class SelectionDao {
      */
     public boolean hasSelected(Integer studentId, Integer thesisId) {
         try (SqlSession session = sqlSessionFactory.openSession(true)) {
-            Map<String, Object> params = Map.of("studentId", studentId, "thesisId", thesisId);
+            Map<String, Object> params = new HashMap<>();
+            params.put("studentId", studentId);
+            params.put("thesisId", thesisId);
             Integer count = session.selectOne("com.thesis.mapper.SelectionMapper.hasSelected", params);
             return count != null && count > 0;
         }
