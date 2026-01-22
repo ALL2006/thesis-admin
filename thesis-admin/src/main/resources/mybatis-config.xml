@@ -10,6 +10,7 @@
         <package name="com.thesis.entity"/>
     </typeAliases>
     <mappers>
+        <mapper resource="mapper/UserMapper.xml"/>
         <mapper resource="mapper/ThesisMapper.xml"/>
         <mapper resource="mapper/StudentMapper.xml"/>
         <mapper resource="mapper/SelectionMapper.xml"/>
